@@ -1,0 +1,232 @@
+/* IT Inventory System – Add Asset */
+
+/* Add Asset accent colors */
+.pos-content {
+  --pos-scan-accent: #008a2a;
+  --pos-scan-bg: rgba(0, 138, 42, 0.06);
+  --pos-form-accent: #0d6efd;
+  --pos-form-bg: rgba(13, 110, 253, 0.05);
+  --pos-intro-accent: #6f42c1;
+  max-width: 960px;
+}
+
+.pos-content .section-title {
+  color: var(--gp-dark);
+  border-bottom: 3px solid var(--gp-green);
+  padding-bottom: 0.5rem;
+  display: inline-block;
+}
+
+.pos-intro {
+  color: var(--gp-gray-mid);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(135deg, rgba(111, 66, 193, 0.06) 0%, rgba(0, 138, 42, 0.04) 100%);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--pos-intro-accent);
+}
+
+.pos-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .pos-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pos-scan-card {
+  background: linear-gradient(180deg, var(--pos-scan-bg) 0%, var(--gp-white) 30%);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--gp-shadow);
+  border: 1px solid rgba(0, 138, 42, 0.2);
+  border-left: 4px solid var(--pos-scan-accent);
+}
+
+.pos-form-card {
+  background: linear-gradient(180deg, var(--pos-form-bg) 0%, var(--gp-white) 30%);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--gp-shadow);
+  border: 1px solid rgba(13, 110, 253, 0.2);
+  border-left: 4px solid var(--pos-form-accent);
+}
+
+.pos-scan-card .pos-card-title {
+  color: var(--pos-scan-accent);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem 0;
+}
+
+.pos-form-card .pos-card-title {
+  color: var(--pos-form-accent);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem 0;
+}
+
+.pos-card-hint {
+  font-size: 0.85rem;
+  color: var(--gp-gray-mid);
+  margin-bottom: 1rem;
+}
+
+.pos-scan-area {
+  position: relative;
+  min-height: 180px;
+  border: 2px dashed rgba(0, 138, 42, 0.4);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(0, 138, 42, 0.08) 0%, var(--gp-gray-100) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.pos-scan-area:hover,
+.pos-scan-area:focus-within {
+  border-color: var(--gp-green);
+  background: linear-gradient(145deg, rgba(0, 138, 42, 0.12) 0%, rgba(0, 138, 42, 0.04) 100%);
+  box-shadow: 0 0 0 3px rgba(0, 138, 42, 0.1);
+}
+
+.pos-file-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.pos-scan-trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  color: var(--gp-gray-mid);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.pos-scan-trigger:hover {
+  color: var(--gp-green);
+}
+
+.pos-scan-trigger svg {
+  color: var(--gp-gray-400);
+  transition: color 0.2s;
+}
+
+.pos-scan-area:hover .pos-scan-trigger svg {
+  color: var(--gp-green);
+}
+
+.pos-scan-note {
+  font-size: 0.8rem;
+  color: var(--gp-gray-500);
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.pos-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.pos-form .form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gp-dark);
+  margin-bottom: 0.4rem;
+}
+
+.pos-form .form-group input,
+.pos-form .form-group select,
+.pos-form .form-group textarea {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--gp-gray-300);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.pos-form-card .pos-form .form-group label {
+  color: var(--gp-gray-800);
+}
+
+.pos-form .form-group input:focus,
+.pos-form .form-group select:focus,
+.pos-form .form-group textarea:focus {
+  outline: none;
+  border-color: var(--pos-form-accent);
+  box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.15);
+}
+
+.pos-form .form-group textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.pos-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 480px) {
+  .pos-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pos-form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.pos-form-actions .btn-primary {
+  flex: 1;
+  min-width: 140px;
+}
+
+.pos-form-actions .btn-secondary {
+  flex: 0 0 auto;
+}
+
+.pos-feedback {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: none;
+}
+
+.pos-feedback.show {
+  display: block;
+}
+
+.pos-feedback.success {
+  background: linear-gradient(135deg, rgba(0, 138, 42, 0.15) 0%, rgba(0, 138, 42, 0.06) 100%);
+  color: #006b21;
+  border: 1px solid rgba(0, 138, 42, 0.4);
+}
+
+.pos-feedback.error {
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.12) 0%, rgba(185, 28, 28, 0.05) 100%);
+  color: var(--gp-red);
+  border: 1px solid rgba(185, 28, 28, 0.35);
+}

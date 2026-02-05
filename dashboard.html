@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="application-name" content="IT Inventory">
+  <link rel="icon" href="Assets/logo in tab.png" type="image/png">
+  <title>Dashboard | IT Inventory</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="Assets/grainpro assets.svg" alt="IT Inventory" class="logo">
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-item active">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Dashboard
+        </a>
+        <a href="pos.html" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></svg>
+          Add Asset
+        </a>
+        <a href="inventory.html" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          Inventory
+        </a>
+        <a href="reports.html" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Reports
+        </a>
+        <a href="orders.html" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Requests
+        </a>
+        <a href="manage-store.html" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Locations
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="settings.html" class="nav-item">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Settings
+        </a>
+        <a href="#" class="nav-item" id="logoutBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Log Out
+        </a>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="search-header">
+        <div class="search-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="headerSearch" placeholder="Search assets, locations, laptops, assignee…" aria-label="Search">
+        </div>
+      </header>
+      <div class="dashboard-content">
+        <p class="dashboard-actions">
+          <button type="button" class="btn btn-secondary" id="loadMockDataBtn">Load sample data (30)</button>
+          <a href="inventory.html#laptop" class="btn btn-secondary">View Laptops</a>
+        </p>
+        <div class="section-title">Asset Overview</div>
+        <div class="cards-row" id="salesCards"></div>
+        <div class="section-title">Inventory Summary</div>
+        <div class="cards-row" id="inventoryCards"></div>
+        <div class="section-title">Requests Overview</div>
+        <div class="cards-row" id="purchaseCards"></div>
+        <div class="section-title">Assets by Type</div>
+        <div class="cards-row" id="productCards"></div>
+        <div class="charts-row">
+          <div class="chart-card">
+            <div class="chart-header">
+              <span class="section-title">Assets by status</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="salesPurchaseChart"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-header">
+              <span class="section-title">Assets by type</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="orderSummaryChart"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="tables-row">
+          <div class="table-card">
+            <div class="card-header">
+              <span class="section-title">Recent Assets</span>
+              <a href="inventory.html?filter=top" class="see-all">See All</a>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th>Status</th>
+                  <th>Location</th>
+                  <th>Type</th>
+                </tr>
+              </thead>
+              <tbody id="topSellingBody"></tbody>
+            </table>
+          </div>
+          <div class="table-card">
+            <div class="card-header">
+              <span class="section-title">In Repair / Low Stock</span>
+              <a href="inventory.html?filter=low" class="see-all">See All</a>
+            </div>
+            <ul class="low-stock-list" id="lowStockList"></ul>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/auth.js"></script>
+  <script src="js/header-search.js"></script>
+  <script src="js/pos.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    if (window.Auth) {
+      Auth.requireAuth();
+      document.getElementById('logoutBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        Auth.logout();
+      });
+    }
+    (function() {
+      var btn = document.getElementById('loadMockDataBtn');
+      if (btn && window.GrainProPOS && typeof window.GrainProPOS.loadMockSamples === 'function') {
+        btn.addEventListener('click', function() {
+          var count = window.GrainProPOS.loadMockSamples();
+          alert('Loaded ' + count + ' sample assets. The page will refresh.');
+          location.reload();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

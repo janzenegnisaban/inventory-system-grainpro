@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="application-name" content="IT Inventory">
+  <link rel="icon" href="Assets/logo in tab.png" type="image/png">
+  <title>IT Inventory</title>
+  <script>
+    (function() {
+      try {
+        var raw = localStorage.getItem('grainpro_user');
+        if (raw) {
+          var data = JSON.parse(raw);
+          if (data.exp && new Date(data.exp) < new Date()) { localStorage.removeItem('grainpro_user'); }
+          else { window.location.replace('dashboard.html'); return; }
+        }
+      } catch (e) {}
+      window.location.replace('login.html');
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting…</p>
+</body>
+</html>
