@@ -256,3 +256,41 @@
     padding: 1.5rem;
   }
 }
+
+@media (max-width: 480px) {
+  .auth-brand {
+    padding: 1rem;
+    min-height: 32vh;
+  }
+  .auth-brand .logo-large {
+    width: 140px;
+  }
+  .auth-brand .wordmark {
+    font-size: 1.4rem;
+  }
+  .auth-form-section {
+    padding: 1rem;
+    max-width: none;
+  }
+  .auth-form-section h1 {
+    font-size: 1.5rem;
+  }
+  .form-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .auth-brand .wordmark {
+    font-size: 1.25rem;
+  }
+  .auth-form-section h1 {
+    font-size: 1.35rem;
+  }
+  .btn-primary,
+  .btn-secondary {
+    padding: 0.7rem 1rem;
+  }
+}
