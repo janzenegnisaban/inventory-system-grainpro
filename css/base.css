@@ -30,6 +30,8 @@
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   --radius: 8px;
   --radius-lg: 10px;
+  --radius-xl: 12px;
+  --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
 }
 
 *,
@@ -48,7 +50,7 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-sans);
+  font-family: var(--MYRIAD PRO, sans-serif);
   color: var(--gp-gray-800);
   background: var(--gp-white);
   line-height: 1.5;
@@ -63,6 +65,7 @@ a {
 
 a:hover {
   text-decoration: underline;
+  opacity: 0.9;
 }
 
 a:active {
@@ -71,12 +74,12 @@ a:active {
 
 button {
   font-family: inherit;
-  cursor: pointer;
+  cursor: pointer !important;
 }
 
 input, select, textarea {
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 0.9rem;
 }
 
 img {

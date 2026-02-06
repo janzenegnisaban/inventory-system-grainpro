@@ -22,7 +22,7 @@
         </a>
         <a href="pos.html" class="nav-item">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/><circle cx="12" cy="12" r="10"/></svg>
-          Add Asset
+          Add Item
         </a>
         <a href="inventory.html" class="nav-item active">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
@@ -56,22 +56,22 @@
       <header class="search-header">
         <div class="search-box">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="headerSearch" placeholder="Search assets, locations, laptops, assignee…" aria-label="Search">
+          <input type="search" id="headerSearch" placeholder="Search items, locations, category, assignee…" aria-label="Search">
         </div>
       </header>
       <div class="dashboard-content">
         <div class="inventory-header">
           <h1 class="section-title">Inventory</h1>
-          <a href="pos.html" class="btn btn-primary">Add asset</a>
+          <a href="pos.html" class="btn btn-primary">Add item</a>
         </div>
-        <p class="inventory-intro"><a href="pos.html">Add Asset</a></p>
+        <p class="inventory-intro"><a href="pos.html">Add item</a></p>
         <div class="inventory-filters-wrap" id="inventoryFiltersWrap">
           <span class="inventory-filters-label">Show:</span>
           <div class="inventory-filters" id="inventoryFilters"></div>
         </div>
         <p class="inventory-jump" id="inventoryJump">Jump to: <span id="inventoryJumpLinks"></span></p>
         <p class="inventory-admin-hint" id="inventoryAdminHint"></p>
-        <p class="inventory-empty inventory-empty-standalone" id="inventoryEmpty">No assets yet. <a href="pos.html">Add your first asset</a>.</p>
+        <p class="inventory-empty inventory-empty-standalone" id="inventoryEmpty">No items yet. <a href="pos.html">Add your first item</a>.</p>
         <div id="inventoryByDevice" class="inventory-by-device"></div>
       </div>
     </main>
@@ -79,12 +79,12 @@
 
   <div class="inventory-modal-overlay" id="editAssetModal" aria-hidden="true">
     <div class="inventory-modal" role="dialog" aria-labelledby="editAssetModalTitle">
-      <h2 id="editAssetModalTitle" class="inventory-modal-title">Edit asset</h2>
+      <h2 id="editAssetModalTitle" class="inventory-modal-title">Edit item</h2>
       <form id="editAssetForm" class="inventory-modal-form">
         <input type="hidden" id="editAssetId" name="id">
         <div class="inventory-modal-row">
           <div class="form-group">
-            <label for="editName">Asset name *</label>
+            <label for="editName">Item name *</label>
             <input type="text" id="editName" name="name" required>
           </div>
           <div class="form-group">
@@ -94,8 +94,15 @@
         </div>
         <div class="inventory-modal-row">
           <div class="form-group">
-            <label for="editCategory">Type</label>
-            <input type="text" id="editCategory" name="category">
+            <label for="editCategory">Category</label>
+            <input type="text" id="editCategory" name="category" list="editCategorySuggestions">
+            <datalist id="editCategorySuggestions">
+              <option value="Laptop"><option value="Desktop"><option value="Monitor"><option value="Tablet">
+              <option value="Peripheral"><option value="Printer"><option value="Printer consumable"><option value="Ink / Toner">
+              <option value="Consumable"><option value="Accessory"><option value="Cable"><option value="Adapter">
+              <option value="Mouse"><option value="Keyboard"><option value="Headset"><option value="Webcam">
+              <option value="Battery"><option value="Docking station"><option value="USB hub"><option value="Other">
+            </datalist>
           </div>
           <div class="form-group">
             <label for="editStatus">Status</label>

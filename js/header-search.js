@@ -18,7 +18,7 @@
     var input = getSearchInput();
     if (!input) return;
     if (!input.id) input.id = 'headerSearch';
-    input.setAttribute('placeholder', 'Search assets, locations, laptops, assignee…');
+    input.setAttribute('placeholder', 'Search items, locations, category, assignee…');
     input.addEventListener('keydown', function(e) {
       if (e.key === 'Enter') {
         e.preventDefault();

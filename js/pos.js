@@ -157,11 +157,11 @@
   function showFeedback(message, type) {
     var el = document.getElementById('posFeedback');
     if (!el) return;
-    el.textContent = message;
+    el.innerHTML = message;
     el.className = 'pos-feedback show ' + (type || 'success');
     setTimeout(function() {
       el.classList.remove('show');
-    }, 4000);
+    }, 5000);
   }
 
   function init() {
@@ -191,7 +191,7 @@
         var notes = (document.getElementById('notes') || {}).value.trim();
 
         if (!name) {
-          showFeedback('Please enter asset / device name.', 'error');
+          showFeedback('Please enter an item name.', 'error');
           return;
         }
         if (code && codeExists(getItems(), code)) {
@@ -220,7 +220,7 @@
           showFeedback('That serial / asset tag is already in use.', 'error');
           return;
         }
-        showFeedback('Asset added.');
+        showFeedback('Item added. <a href="inventory.html">View in Inventory</a>', 'success');
         form.reset();
         if (qtyEl) qtyEl.value = 1;
         if (statusEl) statusEl.value = 'Working';

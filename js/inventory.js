@@ -4,7 +4,7 @@
  */
 
 (function() {
-  var CATEGORY_ORDER = ['Laptop', 'Desktop', 'Monitor', 'Peripheral', 'Tablet', 'Other'];
+  var CATEGORY_ORDER = ['Laptop', 'Desktop', 'Monitor', 'Tablet', 'Peripheral', 'Printer', 'Printer consumable', 'Ink / Toner', 'Consumable', 'Accessory', 'Cable', 'Adapter', 'Mouse', 'Keyboard', 'Headset', 'Webcam', 'Battery', 'Docking station', 'USB hub', 'Other'];
   var currentFilter = 'all';
   var searchQuery = '';
 
@@ -90,8 +90,8 @@
     if (emptyEl) {
       if (showEmpty) {
         emptyEl.innerHTML = searchQuery
-          ? 'No assets match "<strong>' + esc(searchQuery) + '</strong>". <a href="inventory.html">Clear search</a> or <a href="pos.html">Add asset</a>.'
-          : 'No assets yet. <a href="pos.html">Add your first asset</a>.';
+          ? 'No items match "<strong>' + esc(searchQuery) + '</strong>". <a href="inventory.html">Clear search</a> or <a href="pos.html">Add item</a>.'
+          : 'No items yet. <a href="pos.html">Add your first item</a>.';
       }
       emptyEl.style.display = showEmpty ? 'block' : 'none';
     }
@@ -143,7 +143,7 @@
       html += '<span class="inventory-device-count">' + count + ' item' + (count !== 1 ? 's' : '') + '</span>';
       html += '</div>';
       html += '<table><thead><tr>';
-      html += '<th>Asset name</th><th>Tag / Serial</th><th>Type</th><th>Status</th><th>Location</th><th>Assignee</th><th>Qty</th><th>Warranty end</th><th>Notes</th>';
+      html += '<th>Item name</th><th>Tag / Serial</th><th>Category</th><th>Status</th><th>Location</th><th>Assignee</th><th>Qty</th><th>Warranty end</th><th>Notes</th>';
       if (admin) html += '<th class="inventory-actions-cell">Actions</th>';
       html += '</tr></thead><tbody>';
       list.forEach(function(item) { html += renderRow(item, admin); });

@@ -29,10 +29,10 @@
     });
     var locationCount = Object.keys(locations).length;
     return [
-      { label: 'Total Assets', value: String(total), icon: 'box' },
-      { label: 'Working', value: String(working), icon: 'trend' },
-      { label: 'In Repair', value: String(inRepair), icon: 'home' },
-      { label: 'Locations', value: String(locationCount), icon: 'list' }
+      { label: 'Total Assets', value: String(total), icon: 'box', accent: true, subtitle: 'From inventory' },
+      { label: 'Working', value: String(working), icon: 'trend', subtitle: 'Operational' },
+      { label: 'In Repair', value: String(inRepair), icon: 'home', subtitle: 'Out of service' },
+      { label: 'Locations', value: String(locationCount), icon: 'list', subtitle: 'Sites / rooms' }
     ];
   }
 
@@ -43,9 +43,9 @@
       return s === 'available' || s === '';
     }).length;
     return [
-      { label: 'In inventory', value: String(items.length), icon: 'box' },
-      { label: 'Assigned', value: String(assigned), icon: 'cart' },
-      { label: 'Available', value: String(available), icon: 'list' }
+      { label: 'In inventory', value: String(items.length), icon: 'box', subtitle: 'Total count' },
+      { label: 'Assigned', value: String(assigned), icon: 'cart', subtitle: 'With assignee' },
+      { label: 'Available', value: String(available), icon: 'list', subtitle: 'Unassigned' }
     ];
   }
 
@@ -61,10 +61,10 @@
       return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
     }).length;
     return [
-      { label: 'In Repair', value: String(inRepair), icon: 'bag' },
-      { label: 'Available', value: String(available), icon: 'home' },
-      { label: 'Retired', value: String(retired), icon: 'cancel' },
-      { label: 'Added this month', value: String(thisMonth), icon: 'return' }
+      { label: 'In Repair', value: String(inRepair), icon: 'bag', subtitle: 'Requests' },
+      { label: 'Available', value: String(available), icon: 'home', subtitle: 'Pool' },
+      { label: 'Retired', value: String(retired), icon: 'cancel', subtitle: 'Decommissioned' },
+      { label: 'Added this month', value: String(thisMonth), icon: 'return', subtitle: 'New' }
     ];
   }
 
@@ -78,8 +78,8 @@
       locs[loc] = true;
     });
     return [
-      { label: 'Asset types', value: String(Object.keys(types).length), icon: 'list' },
-      { label: 'Locations', value: String(Object.keys(locs).length), icon: 'people' }
+      { label: 'Asset types', value: String(Object.keys(types).length), icon: 'list', subtitle: 'Categories' },
+      { label: 'Locations', value: String(Object.keys(locs).length), icon: 'people', subtitle: 'Sites' }
     ];
   }
 
@@ -110,10 +110,15 @@
     prefix = prefix || '';
     el.innerHTML = items.map(function(item) {
       var icon = icons[item.icon] || '';
-      return '<div class="stat-card">' +
-        '<div class="label">' + item.label + '</div>' +
-        '<div class="value">' + (prefix ? prefix + item.value : item.value) + '</div>' +
-        '<div class="icon-wrap">' + icon + '</div>' +
+      var accent = item.accent ? ' stat-card--accent' : '';
+      var sub = item.subtitle || '';
+      return '<div class="stat-card' + accent + '">' +
+        '<div class="stat-card-corner-icon">' + icon + '</div>' +
+        '<div class="stat-card-body">' +
+          '<div class="value">' + (prefix ? prefix + item.value : item.value) + '</div>' +
+          '<div class="label">' + item.label + '</div>' +
+          (sub ? '<div class="stat-card-subtitle">' + sub + '</div>' : '') +
+        '</div>' +
       '</div>';
     }).join('');
   }
