@@ -4,10 +4,12 @@
 .pos-content {
   --pos-scan-accent: #008a2a;
   --pos-scan-bg: rgba(0, 138, 42, 0.06);
-  --pos-form-accent: #0d6efd;
-  --pos-form-bg: rgba(13, 110, 253, 0.05);
-  --pos-intro-accent: #6f42c1;
-  max-width: 960px;
+  --pos-form-accent: #008a2a;
+  --pos-form-bg: rgba(0, 138, 42, 0.05);
+  --pos-intro-accent: #008a2a;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
 }
 
 .pos-content .section-title {
@@ -41,20 +43,28 @@
 
 .pos-scan-card {
   background: linear-gradient(180deg, var(--pos-scan-bg) 0%, var(--gp-white) 30%);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem;
-  box-shadow: var(--gp-shadow);
+  border-radius: var(--radius-xl, 12px);
+  padding: 1.35rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
   border: 1px solid rgba(0, 138, 42, 0.2);
   border-left: 4px solid var(--pos-scan-accent);
+  transition: box-shadow 0.2s var(--ease-out);
+}
+.pos-scan-card:hover {
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
 }
 
 .pos-form-card {
   background: linear-gradient(180deg, var(--pos-form-bg) 0%, var(--gp-white) 30%);
-  border-radius: var(--radius-lg);
-  padding: 1.25rem;
-  box-shadow: var(--gp-shadow);
-  border: 1px solid rgba(13, 110, 253, 0.2);
+  border-radius: var(--radius-xl, 12px);
+  padding: 1.35rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0, 138, 42, 0.2);
   border-left: 4px solid var(--pos-form-accent);
+  transition: box-shadow 0.2s var(--ease-out);
+}
+.pos-form-card:hover {
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
 }
 
 .pos-scan-card .pos-card-title {
@@ -169,8 +179,8 @@
 .pos-form .form-group select:focus,
 .pos-form .form-group textarea:focus {
   outline: none;
-  border-color: var(--pos-form-accent);
-  box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.15);
+  border-color: var(--gp-green);
+  box-shadow: 0 0 0 2px rgba(0, 138, 42, 0.18);
 }
 
 .pos-form .form-group textarea {
@@ -229,4 +239,13 @@
   background: linear-gradient(135deg, rgba(185, 28, 28, 0.12) 0%, rgba(185, 28, 28, 0.05) 100%);
   color: var(--gp-red);
   border: 1px solid rgba(185, 28, 28, 0.35);
+}
+
+.pos-feedback a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.pos-feedback a:hover {
+  text-decoration: none;
 }
